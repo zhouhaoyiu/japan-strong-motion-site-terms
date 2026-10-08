@@ -1029,7 +1029,7 @@ def plot_results(terms: pd.DataFrame, repeatability_metrics: pd.DataFrame,
 
     for axis in axes.flat:
         axis.grid(alpha=0.2, linewidth=0.6)
-    fig.savefig(OUT_FIGURE_PDF, bbox_inches="tight")
+    fig.savefig(OUT_FIGURE_PDF, dpi=400, bbox_inches="tight")
     fig.savefig(OUT_FIGURE_PNG, dpi=300, bbox_inches="tight")
     plt.close(fig)
 

@@ -2,9 +2,9 @@
 
 ## 论文题目
 
-Repeatable station terms modify fixed-probability long-period response spectra at stations across Japan
+Stability of Japanese strong-motion station residuals and their effects on long-period response spectra
 
-中文题目：日本强震动记录中台站项的重复性及其对固定超越概率下长周期反应谱的影响
+中文题目：日本强震动台站间残差的稳定性及其对长周期反应谱的影响
 
 ## 研究问题
 

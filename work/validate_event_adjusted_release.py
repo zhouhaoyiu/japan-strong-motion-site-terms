@@ -161,11 +161,13 @@ def validate_manuscript() -> None:
     transition = re.search(r"Here we analyse", abstract_source)
     require(transition is not None, "abstract lacks a direct method transition")
     background = abstract_source[: transition.start()]
-    require(background.count(".") == 1, "abstract does not contain one background sentence")
+    require(background.count(".") == 3, "abstract does not define the station term and its stability test")
     abstract = re.sub(r"\\[A-Za-z]+(?:\{[^}]*\})?", " ", abstract_source)
     abstract_words = re.findall(r"[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*", abstract)
     require(len(abstract_words) <= 150, f"abstract has {len(abstract_words)} words")
     require("222,664" in abstract and "surface records" in abstract, "abstract lacks the surface-record sample")
+    require("We define a station term as" in abstract, "abstract does not define the station term")
+    require("A term is stable when" in abstract, "abstract does not define station-term stability")
     for claim in [
         "0.890",
         "19.4",
@@ -183,6 +185,11 @@ def validate_manuscript() -> None:
     require("Station-level uncertainty remains large" in abstract, "abstract omits station-level uncertainty")
     require("Supplementary Methods" in text, "main manuscript does not cite Supplementary Methods")
     require("probabilistic response spectra" not in title, "title overstates the fixed-probability analysis")
+    require(
+        "its correlation with the primary terms is 0.989 across the 1,628 analysis stations" in text,
+        "anomalous-intensity comparison does not match the figure analysis sample",
+    )
+    require("correlate at 0.971" not in text, "all-station anomalous-intensity result remains in the analysis-sample text")
     for claim in ["10.5\\%", "14.0\\%", "7.1\\%", "19.3\\%"]:
         require(claim in text, f"manuscript lacks model-complexity result: {claim}")
 
@@ -244,31 +251,24 @@ def validate_manuscript() -> None:
         require(stale not in text, f"stale claim remains: {stale}")
 
     cover = (ARTICLE / "cover_letter_cee.md").read_text(encoding="utf-8")
+    cover_words = re.findall(r"[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*", cover)
+    require(len(cover_words) <= 450, f"cover letter has {len(cover_words)} words")
+    require(cover.startswith("17 August 2026"), "cover-letter date is not current")
     for claim in [
-        "Repeatable station terms modify fixed-probability long-period response spectra at stations across Japan",
+        "Stability of Japanese strong-motion station residuals and their effects on long-period response spectra",
         "Institute of Engineering Mechanics, China Earthquake Administration",
         "No. 29 Xuefu Road",
         "Harbin 150080",
         "maqiang@iem.ac.cn",
         "peer-review archive",
-        "102,428",
-        "0.598",
-        "20.8%",
-        "0.536",
+        "222,664",
+        "0.890",
         "19.4%",
         "0.635",
-        "0.304",
-        "0.163--0.434",
-        "0.135",
-        "14.3--14.8%",
-        "79.7%",
-        "2.0%",
-        "0.959",
         "13,430",
-        "0.928",
-        "0.047",
-        "3.6--7.6%",
-        "1,428 of 1,628",
+        "0.624--1.338",
+        "not under consideration elsewhere",
+        "approved by both authors",
     ]:
         require(claim in cover, f"cover letter lacks: {claim}")
 
@@ -404,7 +404,7 @@ def validate_chinese_sync() -> None:
     main_title = re.search(r"\\LARGE\\bfseries (.*?)\\par", main_text)
     require(main_title is not None and main_title.group(1) in chinese_text, "English title in Chinese manuscript is not synchronized")
     require(
-        "台站项的重复性" in chinese_text and "固定超越概率" in chinese_text,
+        "台站间残差的稳定性" in chinese_text and "固定超越概率" in chinese_text,
         "Chinese title does not reflect the station-term or fixed-probability scope",
     )
     require("单台站修正仍有较大不确定性" in chinese_text, "Chinese manuscript omits station-level uncertainty")

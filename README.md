@@ -1,6 +1,6 @@
 # Japan Strong Motion Station Terms
 
-This repository contains the reproducible analysis and manuscript package for **Repeatable station terms modify fixed-probability long-period response spectra at stations across Japan**.
+This repository contains the reproducible analysis and manuscript package for **Stability of Japanese strong-motion station residuals and their effects on long-period response spectra**.
 
 The study starts from 333,808 public K-NET and KiK-net records. The archive contains 231,380 ground-surface records; requiring finite F-net moment magnitude and positive AVS30 leaves 222,664 records at each of eight directly observed periods. The primary MF2013 calculation uses model-compatible RotD100 spectra. Residuals are decomposed into a global intercept, between-event residuals, site-to-site residuals (station terms) and within-site residuals. The station terms are tested across independent earthquake groups, a Zhao 2006 calculation, 102,428 paired KiK-net surface-to-borehole spectra, a fixed K-NET-to-KiK-net relation with disjoint earthquakes, spatial blocks and source/path strata. A post-2015 ESM v3 analysis supplies an independent European-Mediterranean sample. Source-conditioned terms separate crustal, interplate and intraplate records, and a publisher-supplied Kanto pattern provides an independent 3D-simulation comparison at 5.0 s. Cross-validated station terms are applied to matched J-SHIS response-spectrum products after conversion from the `Vs=400 m/s` engineering-bedrock reference to each station's AVS30 condition.
 

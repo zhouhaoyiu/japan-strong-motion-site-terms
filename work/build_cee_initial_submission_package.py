@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLE = ROOT / "outputs" / "cee_submission_latex_v0_8_english_article"
 OUTPUT = ROOT / "outputs" / "cee_initial_submission_2026-07-11"
-PREFIX = "Zhou_Ma_Repeatable_station_terms_CEE"
+PREFIX = "Zhou_Ma_Station_residual_stability_CEE"
 MAX_DERIVED_BYTES = 2_500_000
 
 

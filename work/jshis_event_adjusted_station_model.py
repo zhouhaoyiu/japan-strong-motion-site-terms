@@ -1272,7 +1272,7 @@ def save_figure(
     ax.set_title("d  Matched-station 50-year 10% spectra")
     ax.legend(frameon=False)
 
-    fig.savefig(OUT_FIGURE_PDF, bbox_inches="tight")
+    fig.savefig(OUT_FIGURE_PDF, dpi=400, bbox_inches="tight")
     fig.savefig(OUT_FIGURE_PNG, dpi=400, bbox_inches="tight")
     plt.close(fig)
 

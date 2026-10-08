@@ -333,6 +333,7 @@ def validate_manuscript_sources() -> None:
     for claim in [
         "222,664",
         "0.890",
+        "0.989",
         "0.770",
         "102,428",
         "0.598",
@@ -363,6 +364,7 @@ def validate_manuscript_sources() -> None:
         "1,428 of 1,628",
     ]:
         require(claim in main, f"main manuscript lacks: {claim}")
+    require("correlate at 0.971" not in main, "stale all-station anomalous-intensity result remains")
     require(main.count("accompanying peer-review archive") >= 2, "review archive is not declared")
     require(supplement.count(r"\begin{table}") == 26, "Supplementary Information table count changed")
     require(supplement.count(r"\begin{figure}") == 14, "Supplementary Information figure count changed")

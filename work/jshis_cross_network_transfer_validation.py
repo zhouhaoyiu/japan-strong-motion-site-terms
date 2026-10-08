@@ -458,7 +458,7 @@ def plot_results(aggregate: pd.DataFrame, metrics: pd.DataFrame) -> None:
 
     for axis in axes.flat:
         axis.grid(alpha=0.18, linewidth=0.6)
-    fig.savefig(OUT_FIGURE_PDF, bbox_inches="tight")
+    fig.savefig(OUT_FIGURE_PDF, dpi=400, bbox_inches="tight")
     fig.savefig(OUT_FIGURE_PNG, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
