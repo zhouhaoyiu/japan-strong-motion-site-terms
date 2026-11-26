@@ -48,3 +48,6 @@ outputs/cee_submission_latex_v0_8_english_article/predictable-long-period-site-r
 !/work/verify_public_inputs.py
 !/work/build_cee_initial_submission_package.py
 !/work/validate_compact_peer_review_archive.py
+
+# macOS AppleDouble metadata (exFAT volumes)
+._*
